@@ -1,0 +1,4 @@
+deadshot.db
+deadshot.db-shm
+deadshot.db-wal
+__pycache__/

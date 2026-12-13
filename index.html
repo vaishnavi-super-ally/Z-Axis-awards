@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#11151d">
+    <meta name="description" content="DEADSHOT 2 — a red-versus-blue browser arena FPS with live local multiplayer.">
+    <title>DEADSHOT 2 — Competitive Arena</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="game.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="wordmark" href="#" aria-label="Deadshot 2 home"><span class="mark">D</span> DEADSHOT <span class="wordmark-v2">2</span></a>
+        <div class="top-meta" id="network-indicator"><span class="server-dot"></span> CHECKING LOCAL MATCH SERVER</div>
+        <button class="sound-button" id="sound-button" type="button" aria-label="Toggle sound" title="Toggle sound">♫ <span>SOUND ON</span></button>
+      </header>
+
+      <section class="game-frame" aria-label="Deadshot V2 first-person arena shooter">
+        <canvas id="game" aria-label="3D arena shooter. WASD to move, mouse to aim, left click to fire, R to reload, space to jump."></canvas>
+        <div class="frame-grain"></div>
+        <div class="frame-corner corner-tl"></div><div class="frame-corner corner-tr"></div>
+        <div class="frame-corner corner-bl"></div><div class="frame-corner corner-br"></div>
+
+        <div class="hud" id="hud">
+          <div class="hud-top">
+            <div class="world-label"><span class="hud-kicker">ARENA 01 / TRAINING</span><strong>NEON DISTRICT</strong></div>
+            <div class="match-readout"><span class="hud-kicker">MATCH CLOCK</span><strong id="match-clock">03:00</strong></div>
+          </div>
+          <div class="scoreline"><span>FRAGS <strong id="frag-count">00</strong></span><i></i><span>STREAK <strong id="streak-count">00</strong></span></div>
+          <div class="crosshair" id="crosshair"><i></i><i></i><i></i><i></i><b></b></div>
+          <div class="hitmarker" id="hitmarker">×</div>
+          <div class="hurt-flash" id="hurt-flash"></div>
+          <div class="toast" id="toast" role="status"></div>
+          <div class="hud-bottom">
+            <div class="vitals">
+              <span class="hud-kicker">VITALS</span>
+              <div class="health-line"><strong id="health-value">100</strong><span>HP</span><div class="health-track"><i id="health-bar"></i></div></div>
+              <div class="armor-line"><span>ARMOR</span><div class="armor-track"><i id="armor-bar"></i></div><b id="armor-value">50</b></div>
+            </div>
+            <div class="ammo"><span class="weapon-label" id="weapon-label">VECTOR-9 / AUTO</span><div><strong id="ammo-count">30</strong><i>/</i><span id="reserve-count">90</span></div><small><kbd>1</kbd> VECTOR-9 <kbd>2</kbd> RANGER-12</small></div>
+          </div>
+          <div class="leaderboard" id="leaderboard" hidden></div>
+
+          <div class="intro-card" id="intro-card">
+            <div class="intro-eyebrow"><span class="server-dot"></span> RED VS BLUE · REAL-TIME 3D ARENA</div>
+            <h1>DEADSHOT<br><em>2</em></h1>
+            <p class="intro-subtitle">Fast arena combat. Precision over everything.</p>
+            <div class="offline-banner"><span class="offline-indicator"></span><span><b>QUICK PLAY</b><small>Free For All · Neon District</small></span><span class="status-tag">READY</span></div>
+            <div class="menu-stats">
+              <div><small>ONLINE PLAYERS</small><strong>—</strong><em>not connected</em></div>
+              <div><small>LIVE MATCHES</small><strong>—</strong><em>no live service</em></div>
+              <div><small>REGION PING</small><strong>—</strong><em>offline build</em></div>
+            </div>
+            <div class="intro-controls">
+              <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> MOVE</span>
+              <span><kbd>MOUSE</kbd> AIM · FIRE</span>
+              <span><kbd>R</kbd> RELOAD</span>
+              <span><kbd>SPACE</kbd> JUMP</span>
+              <span><kbd>1</kbd><kbd>2</kbd> WEAPONS</span>
+              <span><kbd>TAB</kbd> SCOREBOARD</span>
+            </div>
+            <button class="play-button" id="play-button" type="button">ENTER TRAINING RANGE <span>↗</span></button>
+            <button class="play-button multiplayer-button" id="multiplayer-button" type="button">JOIN LOCAL MATCH <span>◉</span></button>
+            <div class="intro-foot">3-MINUTE FREE-FOR-ALL · LOCAL AUTHORITATIVE MATCH</div>
+          </div>
+          <div class="end-card" id="end-card" hidden>
+            <div class="intro-eyebrow" id="end-eyebrow">MATCH COMPLETE</div>
+            <h2 id="end-title">Range clear.</h2>
+            <p id="end-copy"></p>
+            <button class="play-button" id="again-button" type="button">DROP AGAIN <span>↗</span></button>
+          </div>
+          <div class="pause-card" id="pause-card" hidden>
+            <div class="intro-eyebrow">MATCH PAUSED</div>
+            <h2>Catch your breath.</h2>
+            <p>Click back into the arena or press Escape to resume.</p>
+            <button class="play-button" id="resume-button" type="button">RESUME MATCH <span>↗</span></button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="footer-copy"><span>DEADSHOT 2 · ORIGINAL BROWSER FPS</span><span class="footer-dot">·</span><span>LOCAL PRACTICE SESSION</span></div>
+        <div class="footer-right"><span id="connection-label">NO NETWORK SERVICE</span><span class="footer-dot">·</span><span>BUILT FOR THE ARENA</span></div>
+      </footer>
+    </main>
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three.module.js" } }
+    </script>
+    <script type="module" src="game3d.js"></script>
+  </body>
+</html>
